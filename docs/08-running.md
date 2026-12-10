@@ -2,7 +2,7 @@
 
 [← 7. Benchmarks](07-benchmarks.md) · [Index](README.md)
 
-The project uses [uv](https://docs.astral.sh/uv/) to manage Python and its dependencies. [`pyproject.toml`](../pyproject.toml) lists them, [`uv.lock`](../uv.lock) pins exact versions, and [`.python-version`](../.python-version) selects Python 3.12. uv downloads that Python if you do not have it.
+Every result in these pages and the report comes from a command in the repository, and this page shows how to run them. The project uses [uv](https://docs.astral.sh/uv/) to manage Python and its dependencies. [`pyproject.toml`](../pyproject.toml) lists them, [`uv.lock`](../uv.lock) pins exact versions, and [`.python-version`](../.python-version) selects Python 3.12. uv downloads that Python if you do not have it.
 
 ## Setup
 

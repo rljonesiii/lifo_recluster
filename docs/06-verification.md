@@ -2,7 +2,7 @@
 
 [← 5. The compiled engine](05-compiled-engine.md) · [Index](README.md)
 
-"Exact" is a strong claim, so it rests on several independent kinds of evidence. Each catches mistakes the others could miss. The theorems themselves, with full proofs, are in the [appendix](proofs.md).
+A stolen-funds attribution can support a freeze request or a legal claim, so the engine's answers must equal a fresh trace exactly, not approximately. "Exact" is a strong claim, so it rests on several independent kinds of evidence. Each catches mistakes the others could miss. The theorems themselves, with full proofs, are in the [appendix](proofs.md).
 
 | Check | Code | What it shows | Log |
 | --- | --- | --- | --- |

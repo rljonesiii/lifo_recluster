@@ -2,6 +2,8 @@
 
 [← Index](README.md)
 
+These pages document *Tracing Stolen Funds Through a Changing Blockchain Graph*. This page sets out what the project traces, the rule it uses, and what an update after a reclustering has to get exactly right.
+
 ## LIFO tracing in one paragraph
 
 When stolen money moves through many wallets and mixes with clean money, an investigator needs a rule for deciding which dollars went where. LIFO ("last in, first out") is one such rule: every entity spends the money it received most recently first. Picture each entity holding a stack of banknotes. Money that arrives goes on top, and a payment takes notes off the top. Each note remembers whether it came from the stolen source or a clean one, so following the notes tells you how much stolen money every payment carried.
