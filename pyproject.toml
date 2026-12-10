@@ -1,7 +1,7 @@
 [project]
 name = "lifo-recluster"
 version = "1.0.0"
-description = "Incremental exact LIFO fund tracing under dynamic reclustering"
+description = "Exact incremental LIFO tracing of stolen funds as entity clusters merge and split"
 readme = "README.md"
 authors = [{ name = "Robert L. Jones III" }]
 requires-python = ">=3.10,<3.14"
