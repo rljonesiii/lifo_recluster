@@ -1,6 +1,8 @@
 # A giant cluster's sweep in time chunks
 
-[← The Spark sketch](../README.md) · [Documentation](../../docs/README.md)
+[← The Spark sketch](../README.md) · [Documentation](../../docs/README.md) · [Report](../../docs/report.md)
+
+Part of [*Tracing Stolen Funds Through a Changing Blockchain Graph*](../../README.md), which follows stolen funds through a blockchain's transaction graph with LIFO accounting, one stack per entity cluster. On a full ledger the exchanges are the giant clusters, and this page shows how to sweep one in parallel without giving up exactness.
 
 The batch build sweeps each cluster in one task, because a cluster's LIFO stack changes with every event, in order. A giant cluster, such as an exchange with millions of events, makes that task a straggler, and neither AQE's skew join nor salting can split it: the events of one cluster have to be swept in order. Time can. [`chunks.py`](../jobs/lifo_spark/chunks.py) sweeps a giant cluster's time chunks in parallel, then settles what the chunks owe each other with a scan on the driver and two keyed joins, and the pieces equal those of one sequential sweep. The job does this with `--chunk-events N` for the clusters with more than N events, and [`check_skew.py`](../jobs/check_skew.py) and [`check_local.py`](../jobs/check_local.py) check it against the reference engine.
 

@@ -1,6 +1,8 @@
 # Label propagation with a jump table
 
-[← The Spark sketch](../README.md) · [Documentation](../../docs/README.md)
+[← The Spark sketch](../README.md) · [Documentation](../../docs/README.md) · [Report](../../docs/report.md)
+
+Part of [*Tracing Stolen Funds Through a Changing Blockchain Graph*](../../README.md), which follows stolen funds through a blockchain's transaction graph with LIFO accounting and keeps the trace exact as entity clusters merge and split. Stolen funds travel dozens of hops from a hack to an exchange, and this page shows how to propagate their labels on Spark without one round per hop.
 
 On Spark, label propagation takes one round per hop, and each round runs several distributed joins. The jump table composes every chain of single-slice hops once and stores the result, so propagation takes one round per head instead: per payment where funds start, mix, or take a new route. The table records positions, not labels, so a reclustering updates it in one join. [`jumps.py`](../jobs/lifo_spark/jumps.py) implements it, and [`check_jumps.py`](../jobs/check_jumps.py) checks it against the reference engine. It belongs to the Spark sketch: neither engine uses it, and no job runs a reclustering yet (see [what the sketch leaves out](../README.md#not-in-this-sketch)).
 
