@@ -149,7 +149,7 @@ def check_partition(L, blocks):
 def fresh_trace(L, cluster_of, order="preserve"):
     """Full recomputation, the reference the engine must always equal.
     cluster_of: list wallet -> hashable cluster key.  order='reverse' (push popped funds
-    upside down) exists only to show how the challenge answer depends on that choice.
+    upside down) exists only to show how the example's answer depends on that choice.
     Returns (per-transaction runs, {cluster key: stolen holdings})."""
     src, dst, amt, slab = L.src, L.dst, L.amt, L.source_label
     stacks = {}

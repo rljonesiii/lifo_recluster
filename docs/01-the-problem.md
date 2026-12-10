@@ -12,13 +12,13 @@ An entity is not one wallet. Investigators group wallets that they believe share
 
 Clusters change as an investigation learns more. New evidence may show that two clusters are one entity (a *merge*), or that a grouping was wrong (a *split*). Either change can alter which notes later payments take, and so how much stolen money reaches each exchange.
 
-## The challenge
+## The goal
 
-The challenge asks for an algorithm that updates a LIFO trace after clusters merge or split, without retracing the whole network, and with results *exactly* equal to a fresh trace under the new clustering. It also asks to tell apart changes that really move attribution from changes that only reshape the graph.
+A public blockchain records every payment, so its history is a large directed graph: wallets are the nodes and payments the edges, in time order. Tracing fraud means following stolen funds through that graph, and grouping wallets into clusters contracts it, so every reclustering reshapes the graph the trace runs on. This project builds an algorithm that updates a LIFO trace after clusters merge or split, without retracing the whole network, and with results *exactly* equal to a fresh trace under the new clustering. It also tells apart changes that really move attribution from changes that only reshape the graph.
 
 ## The worked example
 
-The challenge gives 15 transactions in which $100 of stolen funds is split, mixed with $70 of clean funds, and paid into two exchanges, X and Y. The ledger is in [`toy.py`](../toy.py#L12). Three events follow: B and E turn out to be one entity, then D and F do too, and finally the B–E grouping is reversed while D–F stays.
+A small example ledger shows the problem: 15 transactions in which $100 of stolen funds is split, mixed with $70 of clean funds, and paid into two exchanges, X and Y. The ledger is in [`toy.py`](../toy.py#L12). Three events follow: B and E turn out to be one entity, then D and F do too, and finally the B–E grouping is reversed while D–F stays.
 
 | State | Stolen to X | Stolen to Y | What changed |
 | --- | --- | --- | --- |
@@ -27,11 +27,11 @@ The challenge gives 15 transactions in which $100 of stolen funds is split, mixe
 | + D–F merged | $10 | $20 | D's last $20 payment, to H, now carries clean money instead of stolen |
 | − B–E split again | $10 | $20 | Nothing further |
 
-Merging B and E changes nothing because E's money arrives and leaves while B sits idle: in the shared stack, E's $40 lands on top of B's $30 and E's payment takes exactly it. Merging D and F matters because D's stolen $20 now stays inside D+F instead of leaving through H. [`results/toy.log`](../results/toy.log) shows every transaction in all four states, and [page 3](03-the-update.md#walking-through-the-challenge-ledger) walks through how the engine reaches these answers.
+Merging B and E changes nothing because E's money arrives and leaves while B sits idle: in the shared stack, E's $40 lands on top of B's $30 and E's payment takes exactly it. Merging D and F matters because D's stolen $20 now stays inside D+F instead of leaving through H. [`results/toy.log`](../results/toy.log) shows every transaction in all four states, and [page 3](03-the-update.md#walking-through-the-example-ledger) walks through how the engine reaches these answers.
 
 ## The rules, made exact
 
-The challenge's rules leave a few things open. The code fixes them as follows (the model at the top of [`lifo.py`](../lifo.py#L4-L15)).
+The LIFO rule leaves a few things open. The code fixes them as follows (the model at the top of [`lifo.py`](../lifo.py#L4-L15)).
 
 - Transactions run in ledger order. Amounts are positive integers (cents, satoshis or wei), so there is no floating point anywhere and "exact" means integer equality.
 - Each cluster has one LIFO stack of labelled units. Sources (stolen, clean) are not clusters; exchanges are ordinary clusters.
@@ -40,7 +40,7 @@ The challenge's rules leave a few things open. The code fixes them as follows (t
 - An internal transfer changes nothing. It still reports what it carried: the top *a* units.
 - The outputs are, for every transaction, the labels of the funds it moved (as runs, bottom to top), and for every cluster, the stolen units left on its stack at the end.
 
-**Assumption: a transfer's funds keep their order.** The challenge does not say in what order a transfer's funds land on the receiver's stack, so the code fixes it: the unit that was on top at the sender is on top at the receiver. You can see it in [`fresh_trace`](../lifo.py#L149), which pushes the carried runs bottom first ([line 200](../lifo.py#L200)), and in [`sweep`](../lifo.py#L214), which pushes an inflow as one block in its route's order ([lines 232–234](../lifo.py#L232-L234)). The choice matters: pushing funds upside down would send $40–$60 of stolen money to X instead of $30 and $10. Keeping the order is the only choice under which an internal transfer, seen as "pop, then push back", leaves the stack unchanged ([Theorem 3](proofs.md#the-formulation)), which is what the challenge's rule about internal transfers requires. [Section 3 of the report](report.md#3-semantics-fixed-precisely) lists every place in the code that implements it.
+**Assumption: a transfer's funds keep their order.** The LIFO rule does not say in what order a transfer's funds land on the receiver's stack, so the code fixes it: the unit that was on top at the sender is on top at the receiver. You can see it in [`fresh_trace`](../lifo.py#L149), which pushes the carried runs bottom first ([line 200](../lifo.py#L200)), and in [`sweep`](../lifo.py#L214), which pushes an inflow as one block in its route's order ([lines 232–234](../lifo.py#L232-L234)). The choice matters: pushing funds upside down would send $40–$60 of stolen money to X instead of $30 and $10. Keeping the order is the only choice under which an internal transfer, seen as "pop, then push back", leaves the stack unchanged ([Theorem 3](proofs.md#the-formulation)), which is what the rule about internal transfers requires. [Section 3 of the report](report.md#3-semantics-fixed-precisely) lists every place in the code that implements it.
 
 ## Where "correct" is defined in code
 

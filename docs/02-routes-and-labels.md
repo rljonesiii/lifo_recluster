@@ -34,13 +34,13 @@ This one fact does most of the work:
 
 The engine does not store individual dollars. Each cluster's stack is a list of **blocks**, one per inflow still partly on the stack, bottom first: `(inflow, units left)`. The units left are always the bottom units of that inflow, because LIFO only ever removes from the top.
 
-In the challenge ledger, before B pays D at t5, B's stack is two blocks: `(t2, 60)` from A, then `(t4, 40)` from the clean source. The $70 payment takes the whole top block and the top 30 units of the block below. The engine records that as the payment's **route**, a short list of **pieces** `(inflow, offset, length)`, bottom first:
+In the example ledger, before B pays D at t5, B's stack is two blocks: `(t2, 60)` from A, then `(t4, 40)` from the clean source. The $70 payment takes the whole top block and the top 30 units of the block below. The engine records that as the payment's **route**, a short list of **pieces** `(inflow, offset, length)`, bottom first:
 
 ```
 route(t5) = (t2, 30, 30), (t4, 0, 40)
 ```
 
-The first piece is "30 units of t2, starting 30 units up from its bottom": the top half of t2's $60. (These docs use the challenge's times t1–t15; the code numbers transactions from 0.)
+The first piece is "30 units of t2, starting 30 units up from its bottom": the top half of t2's $60. (These docs number the example's transactions t1–t15; the code numbers them from 0.)
 
 This is [`sweep`](../lifo.py#L214), one pass over the cluster's events in time order. Each event falls into one of five cases:
 

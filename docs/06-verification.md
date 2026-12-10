@@ -6,15 +6,15 @@
 
 | Check | Code | What it shows | Log |
 | --- | --- | --- | --- |
-| The challenge ledger | [`toy.py`](../toy.py), [`verify/toy_independent.py`](../verify/toy_independent.py) | Both engines, the fresh trace, a unit-by-unit tracer and a separately written tracer agree on all four states | [toy](../results/toy.log), [independent](../results/toy_independent.log) |
+| The example ledger | [`toy.py`](../toy.py), [`verify/toy_independent.py`](../verify/toy_independent.py) | Both engines, the fresh trace, a unit-by-unit tracer and a separately written tracer agree on all four states | [toy](../results/toy.log), [independent](../results/toy_independent.log) |
 | Random differential tests | [`test_engine.py`](../test_engine.py) | After 36,190 random merges, splits and regroups, every state equals a fresh trace and a from-scratch rebuild | [reference](../results/tests.log), [compiled](../results/tests_nb.log) |
 | Z3 proofs | [`verify/smt_checks.py`](../verify/smt_checks.py) | Every path through the sweep's code is correct for all ids and amounts, on stacks of up to 12 blocks | [smt](../results/smt.log) |
 | Bounded exhaustive check | [`verify/exhaustive.py`](../verify/exhaustive.py) | Every small ledger, every clustering, every operation: 347 million engine states, all equal to the unit-level specification | [reference](../results/exhaustive.log), [compiled](../results/exhaustive_nb.log) |
 | Mutation tests | [`mutate.py`](../mutate.py) | The checks above are not vacuous: 34 planted bugs, all caught | [reference](../results/mutation.log), [compiled](../results/mutation_nb.log) |
 
-## 1. The challenge ledger, three ways
+## 1. The example ledger, three ways
 
-[`toy.py`](../toy.py) runs the 15 transactions through all three events and checks, in every state, that the compiled engine, the reference engine, [`fresh_trace`](../lifo.py#L149) and a unit-by-unit tracer give the same answer. [`verify/toy_independent.py`](../verify/toy_independent.py) is a second tracer written from the challenge's rules alone, with lots of (label, dollars) and no code shared with the package; its [`run`](../verify/toy_independent.py#L40) is the whole algorithm in about 20 lines. It agrees too.
+[`toy.py`](../toy.py) runs the 15 transactions through all three events and checks, in every state, that the compiled engine, the reference engine, [`fresh_trace`](../lifo.py#L149) and a unit-by-unit tracer give the same answer. [`verify/toy_independent.py`](../verify/toy_independent.py) is a second tracer written from the LIFO rules alone, with lots of (label, dollars) and no code shared with the package; its [`run`](../verify/toy_independent.py#L40) is the whole algorithm in about 20 lines. It agrees too.
 
 ## 2. Random differential tests
 

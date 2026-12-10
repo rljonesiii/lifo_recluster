@@ -2,7 +2,7 @@
 
 [← The report](report.md) · [Documentation](README.md)
 
-Nine theorems and their lemmas establish three things for every input. The formulation has the properties the challenge's rules require. Each data structure represents what it claims to. The incremental update equals a fresh trace for every valid ledger, clustering and regrouping. Each theorem's mechanical checks are listed at the end.
+Nine theorems and their lemmas establish three things for every input. The formulation has the properties the tracing rules require. Each data structure represents what it claims to. The incremental update equals a fresh trace for every valid ledger, clustering and regrouping. Each theorem's mechanical checks are listed at the end.
 
 ## Definitions
 
@@ -46,7 +46,7 @@ An inflow appends *t*'s own units rather than the units *t* carried. Those units
 
 *Proof.* If π is the identity, every unit returns to the index it left. Otherwise pick *i* with π(*i*) ≠ *i*. Label unit π(*i*) of the top *a* stolen and all others clean. After the transfer, index *i* of the top holds a stolen unit, where before it held a clean one. ∎
 
-For external transfers the same order is a modelling choice, not a theorem: the specification appends a transfer's units at the receiver in the order they were carried. Reversed pushes are also self-consistent, but they change the answers. Exchange X then receives $40, $40, $60 and $60 across the four states of the challenge ledger, instead of $30, $30, $10 and $10 ([`toy.py`](../toy.py) prints both).
+For external transfers the same order is a modelling choice, not a theorem: the specification appends a transfer's units at the receiver in the order they were carried. Reversed pushes are also self-consistent, but they change the answers. Exchange X then receives $40, $40, $60 and $60 across the four states of the example ledger, instead of $30, $30, $10 and $10 ([`toy.py`](../toy.py) prints both).
 
 ## Factorization
 
