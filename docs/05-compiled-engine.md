@@ -36,7 +36,7 @@ Each compiled kernel mirrors a piece of the reference:
 | [`_label_runs`](../lifo_nb.py#L229) | [`_label_from_pieces`](../lifo.py#L277) | A label read off a route |
 | [`_snapshot`](../lifo_nb.py#L394) | step 2 of `regroup` | An outgoing cluster's routes and readers, for the cache |
 | [`_install`](../lifo_nb.py#L430) | step 3 of `regroup` | Write a new cluster's routes; return the ones that changed |
-| [`_propagate`](../lifo_nb.py#L542) | [`Engine._propagate`](../lifo.py#L466) | The heap, the cutoff and the linear pass |
+| [`_propagate`](../lifo_nb.py#L542) | [`Engine._propagate`](../lifo.py#L466) | The heap, the cutoff, and the linear pass |
 | [`_fresh`](../lifo_nb.py#L661) | [`lifo.fresh_trace`](../lifo.py#L149) | The compiled fresh trace the benchmark compares against |
 
 Smaller helpers grow arrays, run the heap ([`_hpush`](../lifo_nb.py#L509), [`_hpop`](../lifo_nb.py#L522)), and drop and install readers ([`_drop_readers`](../lifo_nb.py#L479), [`_put_readers`](../lifo_nb.py#L488)).

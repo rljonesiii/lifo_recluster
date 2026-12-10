@@ -33,7 +33,7 @@ Merging B and E changes nothing because E's money arrives and leaves while B sit
 
 The LIFO rule leaves a few things open. The code fixes them as follows (the model at the top of [`lifo.py`](../lifo.py#L4-L15)).
 
-- Transactions run in ledger order. Amounts are positive integers (cents, satoshis or wei), so there is no floating point anywhere and "exact" means integer equality.
+- Transactions run in ledger order. Amounts are positive integers (cents, satoshis, or wei), so there is no floating point anywhere and "exact" means integer equality.
 - Each cluster has one LIFO stack of labelled units. Sources (stolen, clean) are not clusters; exchanges are ordinary clusters.
 - A deposit from a source pushes its amount with the source's label. Several hacks can use several stolen labels.
 - An external transfer pops the top *a* units of the sender's stack and pushes them onto the receiver's stack **in the same order**.

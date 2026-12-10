@@ -13,8 +13,8 @@ This folder explains how `lifo_recluster` works, in the order you would want to 
 | 3 | [The update](03-the-update.md) | `regroup`, step by step: re-route, find what changed, propagate, stop early |
 | 4 | [Reading the reference engine](04-reference-engine.md) | A guided tour of [`lifo.py`](../lifo.py), the readable implementation |
 | 5 | [The compiled engine](05-compiled-engine.md) | [`lifo_nb.py`](../lifo_nb.py): the same algorithm on NumPy arrays, compiled with Numba |
-| 6 | [How we know it is right](06-verification.md) | Differential tests, Z3 proofs, the bounded exhaustive check and mutation tests |
-| 7 | [Benchmarks](07-benchmarks.md) | The synthetic networks, the 14-operation script and what the numbers mean |
+| 6 | [How we know it is right](06-verification.md) | Differential tests, Z3 proofs, the bounded exhaustive check, and mutation tests |
+| 7 | [Benchmarks](07-benchmarks.md) | The synthetic networks, the 14-operation script, and what the numbers mean |
 | 8 | [Running it](08-running.md) | Setting up with uv and reproducing every result |
 
 ## The write-up

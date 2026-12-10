@@ -2,7 +2,7 @@
 
 [← 6. How we know it is right](06-verification.md) · [Index](README.md)
 
-The benchmarks use networks of about 10,000, 100,000 and 1,000,000 transactions, with tracing paths of at least 20 hops, large clusters, internal transfers, and merges and splits of every kind. [`gen.py`](../gen.py) builds such networks and [`bench.py`](../bench.py) runs a fixed script of reclustering operations on them, checking every result against a fresh trace.
+The benchmarks use networks of about 10,000, 100,000, and 1,000,000 transactions, with tracing paths of at least 20 hops, large clusters, internal transfers, and merges and splits of every kind. [`gen.py`](../gen.py) builds such networks and [`bench.py`](../bench.py) runs a fixed script of reclustering operations on them, checking every result against a fresh trace.
 
 ## The networks
 
@@ -28,9 +28,9 @@ The benchmarks use networks of about 10,000, 100,000 and 1,000,000 transactions,
 
 ## What the numbers say
 
-![Speedup of each incremental update over a fresh trace, at 10k, 100k and 1M transactions](figures/speedup.svg)
+![Speedup of each incremental update over a fresh trace, at 10k, 100k, and 1M transactions](figures/speedup.svg)
 
-- **Local changes stay local.** They cost 0.2–0.5 ms at every size, so their advantage grows with the network: 3.5–6× faster than a fresh trace at 10k, 35–59× at 100k and 610–1,200× at 1M. A root merge near the hack touched 45 of 1,000,000 transactions.
+- **Local changes stay local.** They cost 0.2–0.5 ms at every size, so their advantage grows with the network: 3.5–6× faster than a fresh trace at 10k, 35–59× at 100k, and 610–1,200× at 1M. A root merge near the hack touched 45 of 1,000,000 transactions.
 - **Big clusters cost their size.** A change to one or two of the 11,000-address exchanges takes 42–139 ms at 1M, 2.2–6.4× faster than a fresh trace. A new exchange cluster costs a re-sweep of about 70,000 events per exchange (80,558 when one is split in half). An undo whose routing comes back from the cache sweeps nothing but still relabels the tens of thousands of transactions it touches.
 - **Global changes approach a fresh trace.** Merging all four exchanges re-sweeps 276,000 events and recomputes 179,000 labels: 1.4× faster at 1M. At 10k and 100k the same merge relabels more than a quarter of the network, so the linear-pass fallback takes over, and it costs 1.5× and 1.3× a fresh trace.
 - **Memory follows the work.** At 1M a local change needs no measurable memory beyond the engine's state, and merging all four exchanges peaks at 35 MB, against 64 MB for a fresh trace.
@@ -41,16 +41,16 @@ All times except the ablation runs are medians of five runs on a 2-core cloud ma
 
 ## Compile or vectorize?
 
-[`experiments.py`](../experiments.py) measures the engine's hot paths in plain Python and through NumPy calls, and the sweep also as a pure functional fold and compiled with Numba: the sweep and event list on the 1M network's busiest cluster, label recomputation and net flows over the ledger. This is the evidence behind choosing Numba ([page 5](05-compiled-engine.md#why-compile-instead-of-vectorize)). The same script also measures the worst case, a ledger on which an update costs up to 673× a fresh trace ([the report](report.md#5-the-update-algorithm)), and checks the route-stability rule behind the report's first [future-work item](report.md#future-work).
+[`experiments.py`](../experiments.py) measures the engine's hot paths in plain Python and through NumPy calls, and the sweep also as a pure functional fold and compiled with Numba: the sweep and event list on the 1M network's busiest cluster, label recomputation, and net flows over the ledger. This is the evidence behind choosing Numba ([page 5](05-compiled-engine.md#why-compile-instead-of-vectorize)). The same script also measures the worst case, a ledger on which an update costs up to 673× a fresh trace ([the report](report.md#5-the-update-algorithm)), and checks the route-stability rule behind the report's first [future-work item](report.md#future-work).
 
 ## The result files
 
 Every number in these docs comes from a file in [`results/`](../results/). [`results/README.md`](../results/README.md) gives the command behind each log. Each benchmark JSON (for example [`nb_n1000000.json`](../results/nb_n1000000.json)) has:
 
-- `machine` and `seed`: what the run was measured on (CPU, cores, memory, operating system, Python, NumPy and Numba versions) and the generator's seed;
+- `machine` and `seed`: what the run was measured on (CPU, cores, memory, operating system, Python, NumPy, and Numba versions) and the generator's seed;
 - `network`: the network's statistics, including its route pieces (`pieces`) and label runs (`runs`);
 - `ops`: the 14 operations;
-- `main.rows`: per operation, `inc_s` (the update's time), `fresh_s` (the fresh trace's time), the work counters (`swept`, `route_changed`, `relabeled`, `label_changed`, `cache_hits`, `linear_pass`) and `exact`. The times are medians of the 5 timed runs, whose individual times are in `inc_runs` and `fresh_runs`;
+- `main.rows`: per operation, `inc_s` (the update's time), `fresh_s` (the fresh trace's time), the work counters (`swept`, `route_changed`, `relabeled`, `label_changed`, `cache_hits`, `linear_pass`), and `exact`. The times are medians of the 5 timed runs, whose individual times are in `inc_runs` and `fresh_runs`;
 - `mem`: memory readings, from one more run: `inc_peak_mb` and `fresh_peak_mb`, each step's peak memory (tracemalloc for the reference engine, the rise of the peak resident set for the compiled one), and for the compiled engine also its array sizes after the build and after each operation (`state_mb`);
 - `no_cache` and `no_cutoff`: the two ablation runs, single runs each.
 
