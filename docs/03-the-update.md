@@ -39,14 +39,14 @@ Each level is detected with only the work it needs, never by retracing downstrea
 
 [`toy.py`](../toy.py) prints the engine's work counters for each event ([`results/toy.log`](../results/toy.log)).
 
-**Merge B and E: 5 events swept, 0 routes changed.** The new cluster {B, E} has five events: t2, t4 and t5 (B) and t6 and t8 (E). Re-sweeping them gives the same routes as before: E's $40 lands on top of B's remaining $30, and E's payment at t8 takes exactly that block. No seeds, so nothing downstream is touched.
+**Merge B and E: 5 events swept, 0 routes changed.** The new cluster {B, E} has five events: t2, t4, and t5 (B) and t6 and t8 (E). Re-sweeping them gives the same routes as before: E's $40 lands on top of B's remaining $30, and E's payment at t8 takes exactly that block. No seeds, so nothing downstream is touched.
 
 **Merge D and F: 6 events swept, 2 routes changed, 4 relabeled, 3 changed.** In {D, F}, t7 (D → F) becomes internal. Two routes change:
 
 - **t10** (F → G, $80) used to take its bottom $10 from t7; now the same units are traced back to t5. The label is the same (clean $10), so the wave stops there. This is the *label-neutral* level.
 - **t11** (D → H, $20) used to take stolen money; now it takes clean money. With t7 internal, D no longer pays out t5's clean $40 at t7, so clean money is still on top of t5's stolen $30 when D pays H. Its label changes, so its reader **t13** (H → I) is recomputed and changes, then **t13**'s reader **t14** (I → X) changes. X has no readers, so the wave ends.
 
-That is 4 transactions relabeled (t10, t11, t13, t14), 3 of them changed. G, Y and t12 are never looked at.
+That is 4 transactions relabeled (t10, t11, t13, t14), 3 of them changed. G, Y, and t12 are never looked at.
 
 **Split B from E again: 0 events swept, 2 cache hits.** The member sets {B} and {E} were saved in the cache when B and E were merged, so their routes come back without a sweep. No route differs, so nothing is relabeled.
 
@@ -54,7 +54,7 @@ That is 4 transactions relabeled (t10, t11, t13, t14), 3 of them changed. G, Y a
 
 One pass over the events of the clusters it creates (none on a cache hit), plus one pass to save each outgoing cluster that is not already cached, plus one label recomputation for each transaction the wave reaches: the transactions whose route changed, then the readers of every label that changed. Under D+F that is t10 and t11, then t13 and t14: 4 recomputations. A fresh trace costs all *n* transactions every time. [Page 7](07-benchmarks.md) shows what that means at 1M transactions.
 
-[Theorem 8](proofs.md#the-algorithm) proves that after every `regroup` the routes, readers, labels, net flows and holdings equal a from-scratch build of the new clustering, and every cache entry still holds the routing of its member set.
+[Theorem 8](proofs.md#the-algorithm) proves that after every `regroup` the routes, readers, labels, net flows, and holdings equal a from-scratch build of the new clustering, and every cache entry still holds the routing of its member set.
 
 ---
 [← 2. Routes and labels](02-routes-and-labels.md) · Next: [4. Reading the reference engine →](04-reference-engine.md)

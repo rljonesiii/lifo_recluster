@@ -25,7 +25,7 @@ In practice, import `Engine` from [`engine.py`](../engine.py) instead: it return
 
 | Lines | What is there |
 | --- | --- |
-| [1–40](../lifo.py#L1-L40) | The model, the representation and the update, in brief. A good first read. |
+| [1–40](../lifo.py#L1-L40) | The model, the representation, and the update, in brief. A good first read. |
 | [49–64](../lifo.py#L49-L64) | Input checks: [`_integer`](../lifo.py#L49) and [`check_wallets`](../lifo.py#L56) reject anything that is not an integer wallet id. |
 | [67–112](../lifo.py#L67-L112) | [`Ledger`](../lifo.py#L67): validates the transactions and builds `wev`, each wallet's list of transactions in time order. |
 | [115–145](../lifo.py#L115-L145) | Small helpers: [`stolen_of`](../lifo.py#L115) counts stolen units in a label; [`check_threshold`](../lifo.py#L124) and [`check_partition`](../lifo.py#L131) validate engine settings and wallet sets. |
@@ -34,14 +34,14 @@ In practice, import `Engine` from [`engine.py`](../engine.py) instead: it return
 | [277–306](../lifo.py#L277-L306) | [`_label_from_pieces`](../lifo.py#L277): a label read off a route. |
 | [310–315](../lifo.py#L310-L315) | [`Cluster`](../lifo.py#L310): a member set and its stolen holdings. |
 | [318–364](../lifo.py#L318-L364) | [`Engine.__init__`](../lifo.py#L319): the full build. |
-| [376–446](../lifo.py#L376-L446) | [`merge`](../lifo.py#L376), [`split`](../lifo.py#L387) and [`regroup`](../lifo.py#L396) ([page 3](03-the-update.md)). |
+| [376–446](../lifo.py#L376-L446) | [`merge`](../lifo.py#L376), [`split`](../lifo.py#L387), and [`regroup`](../lifo.py#L396) ([page 3](03-the-update.md)). |
 | [449–463](../lifo.py#L449-L463) | The routing cache: [`_cache_get`](../lifo.py#L449) and [`_cache_put`](../lifo.py#L455). |
-| [466–526](../lifo.py#L466-L526) | [`_propagate`](../lifo.py#L466): labels in time order, the cutoff and the linear pass. |
-| [529–543](../lifo.py#L529-L543) | Queries: [`clusters`](../lifo.py#L529), [`cluster_of`](../lifo.py#L532) and [`check_against_fresh`](../lifo.py#L539). |
+| [466–526](../lifo.py#L466-L526) | [`_propagate`](../lifo.py#L466): labels in time order, the cutoff, and the linear pass. |
+| [529–543](../lifo.py#L529-L543) | Queries: [`clusters`](../lifo.py#L529), [`cluster_of`](../lifo.py#L532), and [`check_against_fresh`](../lifo.py#L539). |
 
 ## The ledger
 
-A [`Ledger`](../lifo.py#L67) holds three parallel lists, `src`, `dst` and `amt`, one entry per transaction in time order, plus `source_label[w]`: the label a source wallet emits (0 clean, 1 or more stolen), or −1 for an ordinary wallet. The constructor rejects self-transfers, non-positive amounts, payments into a source and any payment that would overdraw a wallet. If any check fails, the constructor raises and no ledger is created. If no wallet can overdraw, no cluster can either, under any clustering ([Theorem 1](proofs.md#the-formulation)).
+A [`Ledger`](../lifo.py#L67) holds three parallel lists, `src`, `dst`, and `amt`, one entry per transaction in time order, plus `source_label[w]`: the label a source wallet emits (0 clean, 1 or more stolen), or −1 for an ordinary wallet. The constructor rejects self-transfers, non-positive amounts, payments into a source, and any payment that would overdraw a wallet. If any check fails, the constructor raises and no ledger is created. If no wallet can overdraw, no cluster can either, under any clustering ([Theorem 1](proofs.md#the-formulation)).
 
 `L.wev[w]` lists the transactions that touch wallet `w`. A cluster's events are the merged lists of its members, which is all [`sweep`](../lifo.py#L214) needs to read.
 
