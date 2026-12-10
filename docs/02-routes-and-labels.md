@@ -2,7 +2,7 @@
 
 [← 1. The problem](01-the-problem.md) · [Index](README.md)
 
-A LIFO trace answers two different questions at once:
+Keeping a fraud trace exact as clusters change, without retracing the whole graph, comes down to one observation about LIFO. A LIFO trace answers two different questions at once:
 
 1. **Routing:** *which* earlier money does each payment take? For example, "B's $70 payment takes all of the $40 B received at t4 and the top $30 of the $60 it received at t2."
 2. **Labels:** *what kind* of money is that? For example, "t4's $40 was clean and t2's $60 was stolen, so the payment carries $30 stolen and $40 clean."
