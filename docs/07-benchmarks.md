@@ -2,7 +2,7 @@
 
 [← 6. How we know it is right](06-verification.md) · [Index](README.md)
 
-The benchmarks use networks of about 10,000, 100,000, and 1,000,000 transactions, with tracing paths of at least 20 hops, large clusters, internal transfers, and merges and splits of every kind. [`gen.py`](../gen.py) builds such networks and [`bench.py`](../bench.py) runs a fixed script of reclustering operations on them, checking every result against a fresh trace.
+This page measures how much faster an update is than retracing the whole graph, and where that advantage runs out, on synthetic laundering networks. The benchmarks use networks of about 10,000, 100,000, and 1,000,000 transactions, with tracing paths of at least 20 hops, large clusters, internal transfers, and merges and splits of every kind. [`gen.py`](../gen.py) builds such networks and [`bench.py`](../bench.py) runs a fixed script of reclustering operations on them, checking every result against a fresh trace.
 
 ## The networks
 

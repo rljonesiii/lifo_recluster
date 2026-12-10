@@ -2,7 +2,7 @@
 
 [← 2. Routes and labels](02-routes-and-labels.md) · [Index](README.md)
 
-Every reclustering is one call, [`regroup(blocks)`](../lifo.py#L396): each given set of wallets becomes a cluster, and whatever is left of the clusters they cut stays together. [`merge`](../lifo.py#L376) and [`split`](../lifo.py#L387) are the two common cases, and an overlapping change (part of one cluster joining part of another) is a single `regroup` too.
+New evidence merges two entities or splits one, and the stolen-funds trace has to follow without retracing the graph. Every reclustering is one call, [`regroup(blocks)`](../lifo.py#L396): each given set of wallets becomes a cluster, and whatever is left of the clusters they cut stays together. [`merge`](../lifo.py#L376) and [`split`](../lifo.py#L387) are the two common cases, and an overlapping change (part of one cluster joining part of another) is a single `regroup` too.
 
 ## Four steps
 

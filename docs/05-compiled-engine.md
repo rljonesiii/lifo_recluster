@@ -2,7 +2,7 @@
 
 [← 4. Reading the reference engine](04-reference-engine.md) · [Index](README.md)
 
-[`lifo_nb.py`](../lifo_nb.py) is the engine to use. It runs the same algorithm as [`lifo.py`](../lifo.py), kernel for kernel, but keeps its state in NumPy arrays and compiles every loop to machine code with Numba. Its results are identical to the reference, and the tests check that after every operation ([page 6](06-verification.md)).
+At the scale of a million-transaction ledger, compiling the engine makes a fresh trace about 14× faster than plain Python, and large updates 4.4–7.6× faster. [`lifo_nb.py`](../lifo_nb.py) is the engine to use. It runs the same algorithm as [`lifo.py`](../lifo.py), kernel for kernel, but keeps its state in NumPy arrays and compiles every loop to machine code with Numba. Its results are identical to the reference, and the tests check that after every operation ([page 6](06-verification.md)).
 
 ## Why compile instead of vectorize
 
