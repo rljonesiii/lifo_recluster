@@ -29,13 +29,13 @@ Every input comes before its reader in time, so popping in time order means each
 
 Each level is detected with only the work it needs, never by retracing downstream.
 
-| Level | What happens | Work done | Example in the challenge |
+| Level | What happens | Work done | In the example ledger |
 | --- | --- | --- | --- |
 | Routing-neutral | Re-sweeping reproduces every old route | Only the changed clusters' events | B+E: 5 events, 0 routes |
 | Label-neutral | Routes move, but the moved funds carry the same labels | Plus one relabel per moved route | t10 under D+F |
 | Attribution change | Labels change and spread until they stop changing | Plus the changed transactions and their direct readers | t11 → t13 → t14 under D+F |
 
-## Walking through the challenge ledger
+## Walking through the example ledger
 
 [`toy.py`](../toy.py) prints the engine's work counters for each event ([`results/toy.log`](../results/toy.log)).
 

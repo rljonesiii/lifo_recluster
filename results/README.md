@@ -7,7 +7,7 @@ package root, in the environment `uv sync` installs.
 
 | Log | Command | What it shows |
 | --- | --- | --- |
-| `toy.log` | `uv run python toy.py` | The challenge ledger in its four states; both engines, the reference tracer and the unit-by-unit tracer agree |
+| `toy.log` | `uv run python toy.py` | The example ledger in its four states; both engines, the reference tracer and the unit-by-unit tracer agree |
 | `toy_independent.log` | `uv run python verify/toy_independent.py` | The same ledger traced by a separate implementation written from the rules alone, compared with the package |
 | `tests.log` | `uv run python test_engine.py 2000 S` for seeds 11, 12, 13 | The reference engine on random ledgers and operations, then the targeted and validation tests |
 | `tests_nb.log` | `uv run python test_engine.py 2000 S --nb` for seeds 11, 12, 13 | The compiled engine in lockstep with the reference |
