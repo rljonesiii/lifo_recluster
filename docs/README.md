@@ -19,7 +19,7 @@ This folder explains how `lifo_recluster` works, in the order you would want to 
 
 ## The write-up
 
-- **[The report](report.md)**: the full write-up, from Introduction to Conclusions and Future Work, with references.
+- **[The report](report.md)**: *Tracing Stolen Funds Through a Changing Blockchain Graph*, the full write-up, from its summary to conclusions, future work, and references.
 - **[Appendix: proofs](proofs.md)**: the nine theorems behind the correctness argument, and the machine checks behind each.
 
 ## Repository map
