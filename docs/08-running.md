@@ -30,7 +30,7 @@ Everything else is the Python standard library. Without NumPy and Numba the code
 uv run python toy.py
 ```
 
-This traces the challenge ledger through all three events and prints every transaction's attribution, the stolen totals reaching X and Y, and the work each event took. The first run takes about 20 seconds longer because Numba compiles the kernels; later runs load them from its cache and finish in about a second. The output should match [`results/toy.log`](../results/toy.log).
+This traces the example ledger through all three events and prints every transaction's attribution, the stolen totals reaching X and Y, and the work each event took. The first run takes about 20 seconds longer because Numba compiles the kernels; later runs load them from its cache and finish in about a second. The output should match [`results/toy.log`](../results/toy.log).
 
 ## Reproducing every result
 
@@ -38,7 +38,7 @@ Each command prints what the logs in [`results/`](../results/) recorded; [`resul
 
 | Command | What it checks | Time |
 | --- | --- | --- |
-| `uv run python toy.py` | The challenge ledger, both engines and both tracers | ~1 s |
+| `uv run python toy.py` | The example ledger, both engines and both tracers | ~1 s |
 | `uv run python verify/toy_independent.py` | The same ledger, traced by a separate implementation | ~1 s |
 | `uv run python verify/smt_checks.py` | The Z3 proofs, their self-test and the fidelity check | ~10 s |
 | `uv run python test_engine.py 2000 11` | The reference engine on 2,000 random ledgers (also seeds 12 and 13) | ~27 s |

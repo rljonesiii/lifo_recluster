@@ -1,4 +1,4 @@
-"""The challenge ledger traced by a separate implementation, written from the challenge's
+"""The example ledger traced by a separate implementation, written from the LIFO
 rules alone (lots of (label, dollars), one stack per cluster, no shared code with the
 package), then compared with the package's results.
 

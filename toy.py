@@ -1,4 +1,4 @@
-"""The 15-transaction challenge ledger: fresh trace vs incremental engine for
+"""The 15-transaction example ledger: fresh trace vs incremental engine for
 baseline, +B-E, +D-F, -B-E.  Prints per-transaction attribution and holdings.
 Runs the compiled engine when Numba is installed (engine.py) and checks every state
 against the reference engine, the fresh trace and the unit-by-unit tracer."""
