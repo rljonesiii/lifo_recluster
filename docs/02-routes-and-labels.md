@@ -79,7 +79,7 @@ Net flows depend only on labels, never on the clustering, so holdings move only 
 [`Engine.__init__`](../lifo.py#L319) puts the pieces together:
 
 1. Sweep every cluster once to get all routes and readers ([lines 338–342](../lifo.py#L338-L342)).
-2. Compute every label, stolen count and net flow in time order ([lines 346–357](../lifo.py#L346-L357)).
+2. Compute every label, stolen count, and net flow in time order ([lines 346–357](../lifo.py#L346-L357)).
 3. Give each wallet its cluster and each cluster its holdings ([lines 358–362](../lifo.py#L358-L362)).
 
 That is a full trace. Everything after this point is about *not* doing it again.
