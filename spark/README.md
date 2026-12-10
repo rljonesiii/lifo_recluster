@@ -1,12 +1,18 @@
-# lifo-spark: the batch build on Spark and Kubernetes
+# lifo-spark: tracing stolen funds on Spark and Kubernetes
 
-A sketch of running the lifo_recluster trace on a full ledger. A PySpark job routes every
-cluster in parallel, propagates stolen labels in rounds, and sums holdings. It is packaged
-for the Kubeflow Spark Operator, with Delta Lake tables on S3-compatible storage. The job
-covers the batch build. A second module, `jumps.py`, adds the jump table and incremental
-reclustering. The job builds the table with `--jump-table`; the reclustering is checked
-locally but not yet wired into a job, and the end of this file lists what an incremental
-deployment still needs. The theorems it cites are in [the proofs](../docs/proofs.md).
+Part of *Tracing Stolen Funds Through a Changing Blockchain Graph*: see the project
+[README](../README.md) and [report](../docs/report.md). The engines there follow stolen funds
+through a blockchain's transaction graph with LIFO accounting and keep the trace exact as
+entity clusters merge and split, on one machine. This directory sketches the same trace on a
+full ledger, spread across a Spark cluster.
+
+A PySpark job routes every cluster in parallel, propagates stolen labels in rounds, and sums
+holdings. It is packaged for the Kubeflow Spark Operator, with Delta Lake tables on
+S3-compatible storage. The job covers the batch build. A second module, `jumps.py`, adds the
+jump table and incremental reclustering. The job builds the table with `--jump-table`; the
+reclustering is checked locally but not yet wired into a job, and the end of this file lists
+what an incremental deployment still needs. The theorems it cites are in
+[the proofs](../docs/proofs.md).
 
 ## Layout
 
